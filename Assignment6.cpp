@@ -184,7 +184,11 @@ Sudoku read_file_and_initalize_sudoku_board(std::string& filepath){
     //take in a given filepath and initalize sudoku board
     std::string line;   //initalize line string
     std::ifstream myfile (filepath);    //initalize file from filepath
-
+    if (!myfile){   //couldn't find file
+        cout << "File does not exist." << endl; //let the user know
+        std::exit(EXIT_FAILURE);    //end program
+    }
+    
     Sudoku sudoku;  //intialize sudoku
     sudoku.board.resize(9); //make sure there are 9 elements in the board 2D matrix
 
@@ -403,11 +407,15 @@ void solve_puzzle(Sudoku& sudoku){
 
 int main(){
     //solves a given sudoku board from user given file
-    string user_string = "puzzle6.txt";
+    string user_string; //initalize file path string
+    cout << "Please input file path: " << endl; //ask the user for filepath
+    cin >> user_string; //get the file path
+    cout << '\n';   //formatting reasons
+
     Sudoku sudoku = read_file_and_initalize_sudoku_board(user_string);    //get board
-    cout << "Beginning board: " << endl;
-    print_out_board(sudoku);
-    solve_puzzle(sudoku);
+    cout << "Beginning board: " << endl;    //print out Beginning board
+    print_out_board(sudoku);    //print out beginning of puzzle
+    solve_puzzle(sudoku);   //solve the puzzle
 
 
     if (number_of_solutions == 0){
