@@ -364,7 +364,7 @@ void remove_item(Sudoku& sudoku, int number, int row_index, int column_index){
 Sudoku& _rec_solve(Sudoku& sudoku, int row_index, int column_index){
     //recursively solves given sudoku board
 
-    if (row_index == 8 && column_index == 8){   // we are at the end
+    if (row_index == 9){   // we are at the end
         number_of_solutions++; //increment the global number of solutions by one
         cout << number_of_solutions << ": " << endl;    //print out the number of solutions
         print_out_board(sudoku);    //print out the board
